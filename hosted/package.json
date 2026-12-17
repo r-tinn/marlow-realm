@@ -1,0 +1,16 @@
+{
+  "name": "marlow-realm",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "node --test engine/snapshot.test.js checks/*.test.js",
+    "dev": "wrangler dev --local --ip 127.0.0.1 --port 4181"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "wrangler": "4.54.0"
+  }
+}

@@ -1,0 +1,11 @@
+*
+!package.json
+!game.js
+!life.js
+!nav.js
+!server.js
+!public/
+!public/**
+!skills.js
+!deeds.js
+!rowing.js

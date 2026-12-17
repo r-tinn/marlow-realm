@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Marlow • The Restless Bell</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23702e1e' stroke='%23b5925e' stroke-width='3' d='M3 3h26v15q-2 7-13 12Q4 24 3 18Z'/%3E%3Cpath fill='%23ffdc8c' d='M7 21V9l9 6 9-6v12h-4v-6l-5 4-5-4v6Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<main id="ui">
+ <div id="play">
+  <canvas id="scene" aria-label="Marlow game world"></canvas>
+  <canvas id="labels"></canvas>
+  <div id="verb">Walk here</div>
+  <div id="wild" hidden>☠ Wilderness</div><div id="xp"></div><div id="notice"></div><div id="doing"></div>
+  <button id="mobileMenu" data-do="drawer" data-icon="bag" aria-label="Toggle sidebar"></button>
+ </div>
+ <div id="chat">
+  <div id="paper">
+   <div id="history" role="log"></div>
+   <form id="say" autocomplete="off">
+    <button id="player" data-do="edit" type="button" title="Customise your adventurer"><span id="name"></span></button>
+    <input id="message" maxlength="150" placeholder="Press Enter to chat" aria-label="Chat message"><button title="Send message" type="submit">↵</button>
+   </form>
+  </div>
+  <div class="tabs">
+   <button class="on" data-do="all">All</button><button data-do="game">Game</button><button data-do="chat">Public</button>
+   <button data-do="track" id="objective">Quest<span id="task">Track</span></button>
+   <button data-do="map">Map<span id="area">Marlow</span></button>
+   <button data-do="invite" id="social">Invite<span id="online">Friends</span></button>
+   <button data-do="controls" id="help">Help</button>
+  </div>
+ </div>
+ <aside>
+  <div id="radar">
+   <div id="wheel"><canvas id="mini" width="228" height="228" aria-label="Minimap, click to travel"></canvas></div>
+   <button id="north" data-do="north" title="Face north"><svg viewBox="0 0 48 48"><path d="M4 24H44M24 4V44M10 10L38 38M38 10L10 38" stroke="#382915" stroke-width="1"/><path d="M24 5 27 21 43 24 27 27 24 43 21 27 5 24 21 21Z" fill="#604b31"/><g id="needle"><path fill="#161c27" d="M24 3 19 24 24 45 29 24Z"/><path fill="#de3b28" d="M24 3 19 24H29Z"/><path fill="#682614" d="M24 3V24H29Z"/></g><circle cx="24" cy="24" r="3" fill="#ab853d" stroke="#382915"/></svg><b>N</b></button>
+   <button id="atlas" data-do="map" data-icon="map" title="World map (M)"></button>
+   <button class="gauge" id="health" data-do="hot-3" title="Health • Eat (4)"><i data-icon="heart"></i><b id="hpText"></b></button>
+   <button class="gauge" id="mana" data-do="book" title="Mana • Spells"><b id="mpText"></b><i data-icon="mana"></i></button>
+  </div>
+  <nav id="primary"></nav>
+  <section id="panel"></section>
+  <nav id="secondary"></nav>
+ </aside>
+ <div id="tooltip"></div><div id="menu"></div>
+ <div id="modal" hidden><section id="dialog"></section></div>
+</main>
+<div id="loading"><h2>Marlow</h2><p id="status">Walking down High Street…</p></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

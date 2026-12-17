@@ -1,0 +1,15 @@
+node_modules/
+saves/
+.DS_Store
+*.log
+
+.pnpm-store/
+sites/
+.env
+.env.*
+.dev.vars*
+.wrangler/
+.openai/
+dist/
+*.pem
+*.key
